@@ -37,6 +37,7 @@ upstream skills are added, removed, or changed.
 | --- | --- |
 | `musb-reg-dump-analyzer` | `OpenSiFli/SiFli-SDK` |
 | `sf32lb57-add-part-number` | `OpenSiFli/SiFli-SDK` |
+| `sifli-board-debug` | `OpenSiFli/SiFli-SDK` |
 | `sifli-build-win` | `OpenSiFli/SiFli-SDK` |
 | `sifli-code-review` | `OpenSiFli/SiFli-SDK` |
 | `sifli-crash-dump-triage` | `OpenSiFli/SiFli-SDK` |
