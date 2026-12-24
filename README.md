@@ -19,7 +19,24 @@ npx skills add OpenSiFli/SiFli-Skills --skill * -g -a codex -y
 
 With `skills@1.5.15`, `-g -a codex` installs to `~/.agents/skills`.
 
+## OCR comments
+
+Install the Gerrit review assistant with:
+
+```sh
+npx skills add OpenSiFli/SiFli-Skills --skill sifli-ocr-comments -g -a codex -y
+```
+
+Set `SIFLI_OCR_URL` to your trusted OCR console origin (scheme, host and
+optional port). See the [skill instructions](skills/sifli-ocr-comments/SKILL.md)
+for token setup and comment handling on the company network.
+
 ## Sync
+
+Maintain `sifli-ocr-comments` directly in this repository. Update its
+`metadata.version` in `SKILL.md` when releasing a new version. The sync script
+uses `rsync` to preserve directories listed in `local_skills` and rejects
+upstream skills with the same name.
 
 This repository mirrors every first-level skill under `skills/` from the
 configured upstream OpenSiFli repositories. Refresh it manually with:
@@ -43,3 +60,4 @@ upstream skills are added, removed, or changed.
 | `sifli-crash-dump-triage` | `OpenSiFli/SiFli-SDK` |
 | `sftool` | `OpenSiFli/sftool` |
 | `sifli-sdk-codekit` | `OpenSiFli/SiFli-SDK-CodeKit` |
+| `sifli-ocr-comments` | `OpenSiFli/SiFli-Skills` |
