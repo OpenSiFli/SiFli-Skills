@@ -27,9 +27,10 @@ Install the Gerrit review assistant with:
 npx skills add OpenSiFli/SiFli-Skills --skill sifli-ocr-comments -g -a codex -y
 ```
 
-Set `SIFLI_OCR_URL` to your trusted OCR console origin (scheme, host and
-optional port). See the [skill instructions](skills/sifli-ocr-comments/SKILL.md)
-for token setup and comment handling on the company network.
+On the company network, ask your agent to list comments on a Gerrit change.
+The skill connects to the company OCR console automatically. On first use,
+the agent can request a personal OCR token using your existing GitHub sign-in.
+See the [skill instructions](skills/sifli-ocr-comments/SKILL.md) for details.
 
 ## Sync
 

@@ -12,17 +12,9 @@ import tempfile
 from urllib import error, parse, request
 
 
+BASE = 'http://10.21.10.137:8090/api/agent'
 TOKEN_FILE = Path.home() / '.config/sifli-ocr/agent.token'
 COMMENT_ID = re.compile(r'[A-Za-z0-9_-]{1,128}')
-
-
-def api_base():
-    origin = os.environ.get('SIFLI_OCR_URL', '').strip().rstrip('/')
-    url = parse.urlsplit(origin)
-    if (url.scheme not in ('http', 'https') or not url.hostname or url.username is not None
-            or url.path or url.query or url.fragment or url.port == 0):
-        raise SystemExit('请将 SIFLI_OCR_URL 设为巡码管理台地址，只含协议、主机和可选端口')
-    return f'{url.scheme}://{url.netloc}/api/agent'
 
 
 class NoRedirect(request.HTTPRedirectHandler):
@@ -38,7 +30,6 @@ class ApiError(Exception):
 
 
 def api(path, body=None):
-    base = api_base()
     if not TOKEN_FILE.exists():
         raise SystemExit('尚无个人 Token，请先运行 apply')
     token = TOKEN_FILE.read_text().strip()
@@ -46,7 +37,7 @@ def api(path, body=None):
         raise SystemExit('本地 OCR Token 文件格式错误')
     headers = {'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json'}
     payload = json.dumps(body).encode() if body is not None else None
-    req = request.Request(base + path, data=payload, headers=headers)
+    req = request.Request(BASE + path, data=payload, headers=headers)
     opener = request.build_opener(request.ProxyHandler({}), NoRedirect())
     try:
         with opener.open(req, timeout=640 if path.endswith('/comments/batch') else 60) as response:
@@ -135,7 +126,6 @@ def profile():
 
 
 def apply(replace_revoked):
-    api_base()  # Check the console address before creating or replacing a token.
     identity = profile()
     if replace_revoked and api('/tokens/me')['status'] != 'revoked':
         raise SystemExit('现有 Token 仍有效')
